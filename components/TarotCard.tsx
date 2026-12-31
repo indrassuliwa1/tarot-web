@@ -26,13 +26,13 @@ export function TarotCard({
   revealed = false,
   onClick,
   className,
-  width = 96,
+  width,
   ariaLabel,
 }: TarotCardProps) {
   return (
     <div
       className={cn("tarot-card", onClick && "cursor-pointer", className)}
-      style={{ width, maxWidth: "100%" }}
+      style={width !== undefined ? { width, maxWidth: "100%" } : undefined}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}

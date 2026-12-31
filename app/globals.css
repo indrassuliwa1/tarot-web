@@ -115,12 +115,16 @@ body {
   animation: floatSoft 7s ease-in-out infinite;
 }
 
-@keyframes shimmerPulse {
+@keyframes shuffleWiggle {
   0%,
   100% {
-    opacity: 0.55;
+    transform: translateX(-26%) rotate(-9deg);
   }
   50% {
-    opacity: 1;
+    transform: translateX(26%) rotate(9deg);
   }
+}
+
+.shuffle-wiggle {
+  animation: shuffleWiggle 0.38s ease-in-out infinite;
 }
