@@ -112,10 +112,15 @@ export function ReadingFlow() {
   function pickFromFan() {
     if (picks.length >= total) return;
     const position = picks.length;
-    setPicks([
+    const next = [
       ...picks,
       { card: deck[position], reversed: orients[position], position },
-    ]);
+    ];
+    setPicks(next);
+    if (next.length === total) {
+      // sedikit jeda biar kartu terakhir kelihatan "terbang" ke slotnya
+      timerRef.current = setTimeout(() => setPhase("flip"), 550);
+    }
   }
 
   function flipSlot(position: number) {
