@@ -41,6 +41,14 @@ lib/            seeded RNG (draw.ts), localStorage (history.ts)
 Kartu di sini alat renungan dan hiburan — bukan kepastian masa depan.
 Keputusan tetap ada di tangan kamu.
 
+## Ilustrasi kartu
+
+Seluruh 78 gambar kartu memakai deck **Rider-Waite-Smith** karya
+**Pamela Colman Smith** (1909) yang sudah **domain publik** — diambil dari
+Wikimedia Commons, dikompres ke WebP (`public/cards/`). Skrip
+`scripts/fetch-cards.ps1` + `scripts/to-webp.mjs` + `scripts/compress-webp.mjs`
+bisa dipakai ulang kapan saja.
+
 ## License
 
-[MIT](./LICENSE)
+Kode: [MIT](./LICENSE). Ilustrasi kartu: domain publik.

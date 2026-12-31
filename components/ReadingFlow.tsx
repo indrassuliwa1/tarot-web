@@ -23,13 +23,11 @@ function ringkasanText(
   const chain = picks
     .map((_, i) => spread.positions[i].label.toLowerCase())
     .join(" → ");
-  const keys = picks
-    .map((p) => p.card.keywords[0])
-    .join(", ");
+  const keys = picks.map((p) => p.card.keywords[0]).join(", ");
   if (!question) {
     return `Rangkaian posisinya: ${chain}. Dengan kata kunci: ${keys}. Tarik benang merahnya — kalau rangkaian ini terasa nyambung dengan keadaan kamu, itu jalannya.`;
   }
-  return `Soal "${question}": posisi berurut dari ${chain}. Kata kuncinya: ${keys}. Kalau rangkaian ini terasa nyambung dengan pertanyaan kamu, berarti kartunya lagi bicara.`;
+  return `Soal \u201C${question}\u201D: posisi berurut dari ${chain}. Kata kuncinya: ${keys}. Kalau rangkaian ini terasa nyambung dengan pertanyaan kamu, berarti kartunya lagi bicara.`;
 }
 
 export function ReadingFlow() {
@@ -147,23 +145,18 @@ export function ReadingFlow() {
   if (phase === "intro") {
     return (
       <div className="mx-auto max-w-3xl py-14 text-center">
-        <p className="text-xs tracking-[0.3em] text-muted uppercase">
-          Pembacaan tarot
-        </p>
-        <h1 className="mt-4 font-display text-4xl font-semibold text-cream sm:text-5xl">
+        <p className="label-caps text-oxblood">Pembacaan tarot</p>
+        <h1 className="mt-4 font-display text-5xl leading-[1.02] text-ink sm:text-6xl">
           {spread.name}
         </h1>
-        <p className="mx-auto mt-4 max-w-md leading-relaxed text-muted">
-          {spread.desc} Ingin tau posisi tiap kartu? Arahkan kursor ke slotnya
+        <p className="mx-auto mt-4 max-w-md leading-[1.75] text-ink-2">
+          {spread.desc} Ingin tahu posisi tiap kartu? Arahkan kursor ke slotnya
           nanti.
         </p>
 
         <div className="mt-10 text-left">
-          <label
-            htmlFor="pertanyaan"
-            className="block text-sm font-medium text-cream"
-          >
-            Pertanyaan kamu <span className="font-normal text-muted">(opsional)</span>
+          <label htmlFor="pertanyaan" className="label-caps text-brass">
+            Pertanyaan kamu · opsional
           </label>
           <input
             id="pertanyaan"
@@ -171,12 +164,12 @@ export function ReadingFlow() {
             onChange={(e) => setQuestion(e.target.value)}
             maxLength={120}
             placeholder="Contoh: apakah arah kerja saya sekarang sudah oke?"
-            className="mt-2 w-full rounded-xl border border-edge bg-night-2/70 px-4 py-3 text-cream placeholder:text-muted/50 focus:border-gold focus:outline-none"
+            className="mt-2 w-full border-b border-line bg-transparent px-1 py-2.5 font-body text-lg text-ink italic placeholder:text-ink-2/40 focus:border-oxblood focus:outline-none"
           />
         </div>
 
-        <div className="mt-6">
-          <p className="text-sm text-muted">Pilih sebarannya:</p>
+        <div className="mt-8">
+          <p className="text-sm text-ink-2">Pilih sebarannya:</p>
           <div className="mt-3 flex flex-wrap justify-center gap-2">
             {SPREADS.map((s) => (
               <button
@@ -184,10 +177,10 @@ export function ReadingFlow() {
                 type="button"
                 onClick={() => setSpreadId(s.id)}
                 className={cn(
-                  "rounded-full border px-4 py-2 text-sm transition-colors",
+                  "rounded-full border px-4 py-1.5 text-sm transition-colors",
                   s.id === spreadId
-                    ? "border-gold bg-gold/10 text-gold-2"
-                    : "border-edge text-muted hover:border-gold/50 hover:text-cream",
+                    ? "border-oxblood bg-oxblood/10 text-oxblood"
+                    : "border-line text-ink-2 hover:border-oxblood/50 hover:text-ink",
                 )}
               >
                 {s.name} · {s.positions.length}
@@ -196,11 +189,7 @@ export function ReadingFlow() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={start}
-          className="mt-10 rounded-full bg-gold px-8 py-3 text-sm font-semibold text-night transition-colors hover:bg-gold-2"
-        >
+        <button type="button" onClick={start} className="ts-button mt-10">
           Kocok & mulai petik
         </button>
       </div>
@@ -210,7 +199,7 @@ export function ReadingFlow() {
   /* ================= shuffle ================= */
   if (phase === "shuffle") {
     return (
-      <div className="flex flex-col items-center justify-center py-28 gap-8">
+      <div className="flex flex-col items-center justify-center gap-10 py-28">
         <div className="flex -space-x-16">
           {[0, 1, 2].map((i) => (
             <div
@@ -226,13 +215,13 @@ export function ReadingFlow() {
             </div>
           ))}
         </div>
-        <p className="font-display text-2xl text-cream">
+        <p className="font-display text-2xl text-ink">
           Mengocok 78 kartu<span className="animate-pulse">...</span>
         </p>
         <button
           type="button"
           onClick={reset}
-          className="text-xs text-muted underline-offset-4 hover:underline"
+          className="text-xs text-ink-2 underline underline-offset-4 hover:text-oxblood"
         >
           batalkan
         </button>
@@ -246,10 +235,11 @@ export function ReadingFlow() {
     return (
       <div className="mx-auto max-w-4xl py-10">
         <div className="text-center">
-          <h2 className="font-display text-3xl text-cream">
+          <p className="label-caps text-brass">{spread.name}</p>
+          <h2 className="mt-2 font-display text-4xl text-ink">
             Petik {remaining > 0 ? remaining : 0} kartu lagi
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-2">
             Jangan mikir lama — pilih yang rasanya &ldquo;dipanggil&rdquo;.
             Nggak ada pilihan yang salah.
           </p>
@@ -260,8 +250,8 @@ export function ReadingFlow() {
           <SpreadLayout spread={spread} slots={slots} cardSize={cardSize} />
         </div>
 
-        {/* kipas kartu */}
-        <div className="relative mx-auto mt-10 h-[300px] w-full max-w-2xl">
+        {/* kipas kartu ds atas meja */}
+        <div className="relative mx-auto mt-12 h-[300px] w-full max-w-2xl rounded-lg border border-line bg-paper-3/50 shadow-[inset_0_0_60px_rgba(33,26,19,0.10)]">
           {Array.from({ length: total - picks.length }).map((_, vi) => {
             const count = total - picks.length;
             const t = count === 1 ? 0.5 : vi / (count - 1);
@@ -280,7 +270,7 @@ export function ReadingFlow() {
                     pickFromFan();
                   }
                 }}
-                className="absolute left-1/2 top-1/2 cursor-pointer rounded-[10px] transition-shadow hover:ring-2 hover:ring-gold/70 focus-visible:ring-2 focus-visible:ring-gold"
+                className="absolute left-1/2 top-1/2 cursor-pointer rounded-[6px] transition-shadow focus-visible:ring-2 focus-visible:ring-oxblood hover:ring-2 hover:ring-oxblood/60"
                 style={{
                   transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(${drop}px)`,
                   zIndex: vi,
@@ -300,7 +290,7 @@ export function ReadingFlow() {
           <button
             type="button"
             onClick={reset}
-            className="text-xs text-muted underline-offset-4 hover:underline"
+            className="text-xs text-ink-2 underline underline-offset-4 hover:text-oxblood"
           >
             mulai dari awal
           </button>
@@ -315,15 +305,16 @@ export function ReadingFlow() {
   return (
     <div className="mx-auto max-w-5xl py-10">
       <div className="text-center">
-        <h2 className="font-display text-3xl text-cream sm:text-4xl">
+        <p className="label-caps text-brass">{spread.name}</p>
+        <h2 className="mt-2 font-display text-4xl text-ink sm:text-5xl">
           {allRevealed ? "Bacaan kamu" : "Buka kartunya satu-satu"}
         </h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-2">
           {allRevealed
             ? question.trim()
               ? `Soal: \u201C${question.trim()}\u201D`
               : "Baca per posisi, terus tarik benang merahnya di bagian akhir."
-            : "Ketuk kartu yang berkedip. Kartu terbalik itu wajar — maknanya tetap ada."}
+            : "Ketuk kartu yang bertanda ◆. Kartu terbalik itu wajar — maknanya tetap ada."}
         </p>
       </div>
 
@@ -339,45 +330,32 @@ export function ReadingFlow() {
       {/* ---------- hasil ---------- */}
       {allRevealed && (
         <div className="mx-auto mt-14 max-w-2xl">
-          <ol className="space-y-5">
+          <ol>
             {picks.map((p, i) => {
               const pos = spread.positions[i];
               const meaning = p.reversed ? p.card.reversed : p.card.upright;
               return (
                 <li
                   key={i}
-                  className="rounded-2xl border border-edge/60 bg-night-2/60 p-6"
+                  className={`py-7 ${i > 0 ? "border-t border-line" : ""}`}
                 >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="text-xs tracking-[0.25em] text-gold uppercase">
-                      {pos.label}
-                    </span>
-                    <h3 className="font-display text-xl text-cream">
-                      {p.card.name}
-                    </h3>
+                  <p className="label-caps text-brass">{pos.label}</p>
+                  <h3 className="mt-1 font-display text-3xl text-ink">
+                    {p.card.name}
                     <span
                       className={cn(
-                        "rounded-full border px-2 py-0.5 text-[11px]",
-                        p.reversed
-                          ? "border-muted/50 text-muted"
-                          : "border-gold/50 text-gold-2",
+                        "ml-3 align-middle text-xs tracking-widest uppercase",
+                        p.reversed ? "text-ink-2" : "text-oxblood",
                       )}
                     >
-                      {p.reversed ? "terbalik" : "tegak"}
+                      {p.reversed ? "· terbalik" : undefined}
                     </span>
-                  </div>
-                  <p className="mt-1 text-xs text-muted/80 italic">{pos.hint}</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {p.card.keywords.map((k) => (
-                      <span
-                        key={k}
-                        className="rounded-full border border-edge px-2.5 py-0.5 text-xs text-gold-2"
-                      >
-                        {k}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="mt-3 leading-relaxed text-cream/90">
+                  </h3>
+                  <p className="mt-1 text-sm italic text-ink-2">{pos.hint}</p>
+                  <p className="mt-3 text-sm text-ink-2">
+                    {p.card.keywords.join(" · ")}
+                  </p>
+                  <p className="mt-4 text-[1.05rem] leading-[1.8] text-ink">
                     {meaning}
                   </p>
                 </li>
@@ -385,46 +363,42 @@ export function ReadingFlow() {
             })}
           </ol>
 
-          <div className="mt-6 rounded-2xl border border-gold/40 bg-gold/5 p-6">
-            <h3 className="font-display text-xl text-gold-2">Ringkasan</h3>
-            <p className="mt-2 leading-relaxed text-cream/90">
+          <div className="mt-6 rounded-lg border border-oxblood/40 bg-oxblood/[0.06] p-7">
+            <h3 className="font-display text-2xl text-oxblood">Ringkasan</h3>
+            <p className="mt-3 leading-[1.8] text-ink">
               {ringkasanText(spread, picks, question.trim())}
             </p>
           </div>
 
-          <details className="mt-4 rounded-2xl border border-edge/60 p-5 text-sm text-muted">
-            <summary className="cursor-pointer text-cream">
+          <details className="mt-4 rounded-md border border-line p-5 text-sm text-ink-2">
+            <summary className="cursor-pointer text-ink">
               Kartu terbalik artinya apa sih?
             </summary>
-            <p className="mt-3 leading-relaxed">
+            <p className="mt-3 leading-[1.8]">
               Sebagian kartu keluar terkebalik dari orientasi normal — itu
               normal sekali (sekitar 1 dari 3 kartu). Artinya energi kartunya
               lagi terhalang, internal, atau perlu dipelankan. Makna versi
               terbaliknya udah disediain di tiap kartu di atas.
             </p>
           </details>
-          <details className="mt-2 rounded-2xl border border-edge/60 p-5 text-sm text-muted">
-            <summary className="cursor-pointer text-cream">
+          <details className="mt-2 rounded-md border border-line p-5 text-sm text-ink-2">
+            <summary className="cursor-pointer text-ink">
               Cara membaca beberapa kartu sekaligus
             </summary>
-            <p className="mt-3 leading-relaxed">
-              Jangan dibaca satu-satu sampai hafalan — coba cari satu kata yang
+            <p className="mt-3 leading-[1.8]">
+              Jangan dibaca satu-satu sampai hafalan — cari satu kata yang
               muncul di lebih dari satu kartu, lalu hubungkan dengan pertanyaan
               kamu. Itu biasanya pesan paling kuat dari bacaan ini.
             </p>
           </details>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={reset}
-              className="rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-night transition-colors hover:bg-gold-2"
-            >
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <button type="button" onClick={reset} className="ts-button">
               Bacaan baru
             </button>
             <Link
               href="/history"
-              className="rounded-full border border-edge px-6 py-2.5 text-sm text-cream transition-colors hover:border-gold hover:text-gold-2"
+              className="inline-block px-6 py-3 text-sm text-ink-2 underline decoration-line underline-offset-4 transition-colors hover:text-oxblood"
             >
               Lihat riwayat
             </Link>

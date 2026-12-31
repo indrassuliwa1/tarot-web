@@ -1,39 +1,68 @@
 @import "tailwindcss";
 
 @theme {
-  --color-night: #0d0b16;
-  --color-night-2: #161228;
-  --color-night-3: #1e1936;
-  --color-edge: #2c2547;
-  --color-gold: #c8a557;
-  --color-gold-2: #e9d3a0;
-  --color-cream: #f2e9d8;
-  --color-muted: #a29ac0;
+  /* Séance 1900 — kertas tua, tinta, oxblood, brass kusam */
+  --color-paper: #f1e8d5;
+  --color-paper-2: #e9deca; /* panel naik */
+  --color-paper-3: #dfd2b6; /* panel lebih dalam */
+  --color-ink: #211a13;
+  --color-ink-2: #4c4130; /* teks sekunder */
+  --color-oxblood: #6d2a26;
+  --color-oxblood-2: #8a3a34;
+  --color-brass: #8f6f2e;
+  --color-line: #c9ba9d; /* garis halus di kertas */
 }
 
 @theme inline {
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-body: var(--font-worksans), system-ui, sans-serif;
+  --font-display: var(--font-fell), Georgia, serif;
+  --font-body: var(--font-newsreader), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background:
-    radial-gradient(120% 90% at 50% -10%, #1c1631 0%, transparent 55%),
-    radial-gradient(80% 60% at 85% 110%, #191333 0%, transparent 60%),
-    var(--color-night);
-  color: var(--color-cream);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-body);
+  font-size: 1.02rem;
+}
+
+/* grain kertas + vignette tepi — overlay statis, murah */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  mix-blend-mode: multiply;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 40%,
+    transparent 55%,
+    rgba(33, 26, 19, 0.14) 100%
+  );
 }
 
 ::selection {
-  background: var(--color-gold);
-  color: var(--color-night);
+  background: var(--color-oxblood);
+  color: var(--color-paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-oxblood);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 /* ---------- kartu tarot 3D ---------- */
@@ -61,50 +90,92 @@ body {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 10px;
+  border-radius: 6px;
   overflow: hidden;
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-ink);
+  box-shadow: 0 1px 0 rgba(33, 26, 19, 0.25), 0 10px 24px rgba(33, 26, 19, 0.18);
 }
 
 .tarot-face-front {
   transform: rotateY(180deg);
+  /* bingkai sekitar scan RWS */
+  padding: 5px;
 }
 
-.tarot-face-front .tarot-art {
+.tarot-face-front::after {
+  /* garis dalam bingkai */
+  content: "";
   position: absolute;
-  inset: 0;
+  inset: 3px;
+  border: 1px solid rgba(33, 26, 19, 0.55);
+  border-radius: 4px;
+  pointer-events: none;
 }
 
-.tarot-face-front.is-reversed .tarot-art {
+.tarot-face-front.is-reversed .card-front-img {
   transform: rotate(180deg);
+}
+
+.card-front-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 3px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.card-back-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tarot-inner {
     transition: none;
   }
-  .star,
+  .plx,
   .float-soft {
     animation: none !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }
 
-/* ---------- ambient ---------- */
+/* ---------- ambient layers & parallax ---------- */
 
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
+.plx {
+  will-change: transform;
+}
+
+@keyframes ambientDrift {
+  from {
+    transform: translateY(0);
   }
-  50% {
-    opacity: 0.9;
+  to {
+    transform: translateY(var(--drift, -80px));
   }
 }
 
-.star {
-  position: absolute;
-  border-radius: 9999px;
-  background: var(--color-cream);
-  animation: twinkle var(--twinkle-dur, 4s) ease-in-out infinite;
+/* jalur 1: scroll-driven CSS (tanpa JS) */
+.css-scroll .plx {
+  animation: ambientDrift linear both;
+  animation-timeline: scroll();
+}
+
+/* jalur 2: fallback rAF memakai --sy (dipasang Ambient.mitigate() ) */
+html.js-parallax .plx {
+  transform: translateY(calc(var(--sy, 0) * var(--depth, 0) * -1px));
+}
+
+html.no-jump .plx {
+  animation: none !important;
+  transform: none !important;
 }
 
 @keyframes floatSoft {
@@ -133,4 +204,40 @@ body {
 
 .shuffle-wiggle {
   animation: shuffleWiggle 0.38s ease-in-out infinite;
+}
+
+/* utilitas kecil bergaya séance */
+.label-caps {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.hr-fade {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-line) 20%,
+    var(--color-line) 80%,
+    transparent
+  );
+}
+
+.ts-button {
+  display: inline-block;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.8rem 1.6rem;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  transition: background 0.2s ease;
+}
+
+.ts-button:hover {
+  background: var(--color-oxblood);
 }

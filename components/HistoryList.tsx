@@ -7,12 +7,12 @@ import { clearReadings, deleteReading, loadReadings } from "@/lib/history";
 import { CARD_BY_ID } from "@/data/cards";
 import { SPREAD_BY_ID } from "@/data/spreads";
 import { CardArt } from "@/components/CardArt";
-import { cn } from "@/lib/cn";
+
 
 function formatTanggal(iso: string): string {
   try {
     return new Intl.DateTimeFormat("id-ID", {
-      dateStyle: "full",
+      dateStyle: "long",
       timeStyle: "short",
     }).format(new Date(iso));
   } catch {
@@ -44,25 +44,18 @@ export function HistoryList() {
   }
 
   if (readings === null) {
-    return (
-      <p className="py-20 text-center text-muted">Memuat riwayat...</p>
-    );
+    return <p className="py-20 text-center text-ink-2">Memuat riwayat...</p>;
   }
 
   if (sorted.length === 0) {
     return (
       <div className="py-20 text-center">
-        <p className="font-display text-2xl text-cream">
-          Riwayat kamu masih kosong
-        </p>
-        <p className="mx-auto mt-3 max-w-sm text-muted">
-          Setiap bacaan yang kamu selesaikan bakal nyimpan otomatis di sini — di
+        <p className="font-display text-3xl text-ink">Riwayat kamu kosong</p>
+        <p className="mx-auto mt-3 max-w-sm leading-relaxed text-ink-2">
+          Setiap bacaan yang selesai bakal nyimpan otomatis di sini — di
           perangkat kamu sendiri.
         </p>
-        <Link
-          href="/reading?spread=three"
-          className="mt-6 inline-block rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-night transition-colors hover:bg-gold-2"
-        >
+        <Link href="/reading?spread=three" className="ts-button mt-7">
           Coba bacaan pertama
         </Link>
       </div>
@@ -71,36 +64,36 @@ export function HistoryList() {
 
   return (
     <div className="py-10">
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-muted">
+      <div className="flex items-baseline justify-between gap-4">
+        <p className="text-sm text-ink-2">
           {sorted.length} bacaan tersimpan di perangkat ini
         </p>
         <button
           type="button"
           onClick={() => setConfirmClear(true)}
-          className="text-xs text-muted underline-offset-4 hover:text-cream hover:underline"
+          className="text-xs text-ink-2 underline underline-offset-4 hover:text-oxblood"
         >
           hapus semua
         </button>
       </div>
 
       {confirmClear && (
-        <div className="mt-4 rounded-xl border border-gold/40 bg-gold/5 p-4 text-sm">
-          <p className="text-cream">
+        <div className="mt-4 rounded-md border border-oxblood/50 bg-oxblood/[0.06] p-4 text-sm">
+          <p className="text-ink">
             Yakin mau hapus semua riwayat? Gak bisa di-undo, lho.
           </p>
           <div className="mt-3 flex gap-3">
             <button
               type="button"
               onClick={hapusSemua}
-              className="rounded-full bg-gold px-4 py-1.5 text-xs font-semibold text-night"
+              className="rounded-sm bg-ink px-4 py-1.5 text-xs text-paper"
             >
               Ya, hapus semua
             </button>
             <button
               type="button"
               onClick={() => setConfirmClear(false)}
-              className="rounded-full border border-edge px-4 py-1.5 text-xs text-muted hover:text-cream"
+              className="rounded-sm border border-line px-4 py-1.5 text-xs text-ink-2 hover:text-ink"
             >
               Batal
             </button>
@@ -108,68 +101,61 @@ export function HistoryList() {
         </div>
       )}
 
-      <ul className="mt-6 space-y-4">
+      <ul>
         {sorted.map((r) => {
           const spread = SPREAD_BY_ID[r.spreadId as keyof typeof SPREAD_BY_ID];
           const isOpen = openId === r.id;
           return (
-            <li
-              key={r.id}
-              className="rounded-2xl border border-edge/60 bg-night-2/60"
-            >
+            <li key={r.id} className="border-b border-line">
               <button
                 type="button"
                 onClick={() => setOpenId(isOpen ? null : r.id)}
                 aria-expanded={isOpen}
-                className="flex w-full flex-wrap items-center justify-between gap-3 p-5 text-left"
+                className="flex w-full flex-wrap items-baseline justify-between gap-3 py-6 text-left"
               >
                 <div>
-                  <p className="font-display text-xl text-cream">
+                  <p className="font-display text-2xl text-ink">
                     {spread?.name ?? r.spreadId}
                     {r.question && (
-                      <span className="ml-2 text-sm font-normal text-muted italic">
+                      <span className="ml-3 font-body text-base font-normal italic text-ink-2">
                         &ldquo;{r.question}&rdquo;
                       </span>
                     )}
                   </p>
-                  <p className="mt-1 text-xs text-muted">
+                  <p className="mt-1 text-xs tracking-wide text-ink-2">
                     {formatTanggal(r.date)}
                   </p>
                 </div>
-                <span className="text-xs text-gold">
+                <span className="text-xs text-oxblood underline underline-offset-4">
                   {isOpen ? "tutup" : "lihat detail"}
                 </span>
               </button>
 
               {isOpen && (
-                <div className="border-t border-edge/60 p-5">
-                  <ol className="space-y-4">
+                <div className="pb-7">
+                  <ol className="space-y-5">
                     {r.picks.map((p, i) => {
                       const card = CARD_BY_ID.get(p.cardId);
                       const pos = spread?.positions[p.position];
                       if (!card) return null;
                       return (
                         <li key={i} className="flex gap-4">
-                          <div className="w-16 shrink-0 overflow-hidden rounded-md border border-edge/60">
+                          <div className="w-16 shrink-0 overflow-hidden rounded-[4px] border border-ink/70">
                             <CardArt card={card} />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs tracking-[0.25em] text-gold uppercase">
+                            <p className="label-caps text-brass">
                               {pos?.label ?? `Posisi ${p.position + 1}`}
                             </p>
-                            <p className="font-display text-lg text-cream">
+                            <p className="mt-0.5 font-display text-xl text-ink">
                               {card.name}
                               {p.reversed && (
-                                <span
-                                  className={cn(
-                                    "ml-2 rounded-full border border-muted/50 px-2 py-0.5 align-middle text-[11px] text-muted",
-                                  )}
-                                >
-                                  terbalik
+                                <span className="ml-2 align-middle text-xs tracking-widest text-ink-2 uppercase">
+                                  · terbalik
                                 </span>
                               )}
                             </p>
-                            <p className="mt-1 line-clamp-2 text-sm text-muted">
+                            <p className="mt-1 text-sm leading-relaxed text-ink-2 line-clamp-2">
                               {p.reversed ? card.reversed : card.upright}
                             </p>
                           </div>
@@ -180,7 +166,7 @@ export function HistoryList() {
                   <button
                     type="button"
                     onClick={() => hapus(r.id)}
-                    className="mt-5 text-xs text-muted underline-offset-4 hover:text-cream hover:underline"
+                    className="mt-6 text-xs text-ink-2 underline underline-offset-4 hover:text-oxblood"
                   >
                     hapus bacaan ini
                   </button>
@@ -191,7 +177,7 @@ export function HistoryList() {
         })}
       </ul>
 
-      <p className="mt-8 text-center text-xs text-muted/70">
+      <p className="mt-8 text-center text-xs text-ink-2/70">
         Data cuma tersimpan di browser perangkat ini — bersih-bersih browser
         berarti riwayat ikut terhapus.
       </p>

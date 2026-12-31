@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Work_Sans } from "next/font/google";
+import { IM_Fell_English, Newsreader } from "next/font/google";
 import "./globals.css";
-import { StarField } from "@/components/StarField";
+import { Ambient } from "@/components/Ambient";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const fell = IM_Fell_English({
+  variable: "--font-fell",
+  weight: "400",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
-const workSans = Work_Sans({
-  variable: "--font-worksans",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -36,10 +38,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${cormorant.variable} ${workSans.variable} h-full antialiased`}
+      className={`${fell.variable} ${newsreader.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <StarField />
+        <Ambient />
         {children}
       </body>
     </html>

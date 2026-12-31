@@ -39,18 +39,18 @@ export function KatalogGrid() {
   return (
     <div className="py-10">
       {/* kontrol */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
           {FILTERS.map((f) => (
             <button
               key={f.key}
               type="button"
               onClick={() => setFilter(f.key)}
               className={cn(
-                "rounded-full border px-4 py-1.5 text-sm transition-colors",
+                "border-b pb-1 text-sm transition-colors",
                 filter === f.key
-                  ? "border-gold bg-gold/10 text-gold-2"
-                  : "border-edge text-muted hover:border-gold/50 hover:text-cream",
+                  ? "border-oxblood text-oxblood"
+                  : "border-transparent text-ink-2 hover:text-ink",
               )}
             >
               {f.label}
@@ -62,21 +62,21 @@ export function KatalogGrid() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cari kartu atau kata kunci..."
           aria-label="Cari kartu"
-          className="w-full rounded-xl border border-edge bg-night-2/70 px-4 py-2.5 text-sm text-cream placeholder:text-muted/50 focus:border-gold focus:outline-none sm:w-64"
+          className="w-full border-b border-line bg-transparent px-1 py-2 text-ink italic placeholder:text-ink-2/40 focus:border-oxblood focus:outline-none sm:w-64"
         />
       </div>
 
-      <p className="mt-4 text-xs text-muted" aria-live="polite">
+      <p className="mt-5 text-xs text-ink-2" aria-live="polite">
         {filtered.length} kartu
       </p>
 
       {/* grid */}
       {filtered.length === 0 ? (
-        <p className="mt-16 text-center text-muted">
+        <p className="mt-16 text-center font-display text-2xl text-ink-2">
           Gak ada kartu yang cocok. Coba kata lain?
         </p>
       ) : (
-        <ul className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 md:gap-5">
+        <ul className="mt-6 grid grid-cols-3 gap-x-4 gap-y-7 sm:grid-cols-4 md:grid-cols-6">
           {filtered.map((card) => (
             <li key={card.id}>
               <button
@@ -85,10 +85,10 @@ export function KatalogGrid() {
                 className="group block w-full text-left"
                 aria-label={`Lihat makna kartu ${card.name}`}
               >
-                <div className="overflow-hidden rounded-[10px] border border-edge/60 shadow-[0_6px_24px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:-translate-y-1 group-hover:border-gold/50 group-focus-visible:border-gold">
+                <div className="overflow-hidden rounded-[6px] border border-ink/70 bg-paper-2 shadow-[0_3px_10px_rgba(33,26,19,0.15)] transition-transform duration-200 group-hover:-translate-y-1.5 group-hover:shadow-[0_10px_22px_rgba(33,26,19,0.28)] group-focus-visible:-translate-y-1.5">
                   <CardArt card={card} />
                 </div>
-                <p className="mt-2 truncate text-center text-xs text-muted group-hover:text-cream">
+                <p className="mt-2 truncate text-center font-display text-[0.95rem] text-ink-2 group-hover:text-oxblood">
                   {card.name}
                 </p>
               </button>
@@ -103,62 +103,54 @@ export function KatalogGrid() {
           role="dialog"
           aria-modal="true"
           aria-label={`Makna kartu ${selected.name}`}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-night/80 backdrop-blur-sm sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 backdrop-blur-[2px] sm:items-center"
           onClick={() => setSelected(null)}
           onKeyDown={(e) => e.key === "Escape" && setSelected(null)}
         >
           <div
-            className="m-4 flex w-full max-w-lg flex-col gap-6 rounded-2xl border border-edge bg-night-2 p-6 shadow-2xl sm:flex-row sm:p-8"
+            className="m-4 flex w-full max-w-2xl gap-7 rounded-lg border border-ink bg-paper p-6 shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto w-40 shrink-0 overflow-hidden rounded-[10px] border border-edge sm:w-44">
+            <div className="mx-auto w-44 shrink-0 self-start overflow-hidden rounded-[5px] border border-ink sm:w-52">
               <CardArt card={selected} />
             </div>
             <div className="min-w-0">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="font-display text-3xl text-cream">
-                  {selected.name}
-                </h2>
+                <div>
+                  <p className="label-caps text-brass">
+                    {selected.arcana === "major"
+                      ? "Major Arcana"
+                      : "Minor Arcana"}
+                  </p>
+                  <h2 className="mt-1 font-display text-4xl leading-none text-ink">
+                    {selected.name}
+                  </h2>
+                </div>
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
                   aria-label="Tutup"
-                  className="rounded-full border border-edge px-2.5 py-0.5 text-sm text-muted hover:border-gold hover:text-gold-2"
+                  className="rounded-full border border-line px-2.5 py-0.5 text-sm text-ink-2 hover:border-oxblood hover:text-oxblood"
                 >
                   &times;
                 </button>
               </div>
-              <p className="mt-1 text-xs tracking-widest text-muted uppercase">
-                {selected.arcana === "major"
-                  ? "Major Arcana"
-                  : `Minor Arcana · ${selected.number}`}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {selected.keywords.map((k) => (
-                  <span
-                    key={k}
-                    className="rounded-full border border-edge px-2.5 py-0.5 text-xs text-gold-2"
-                  >
-                    {k}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-4">
-                <p className="text-xs font-semibold tracking-widest text-gold uppercase">
-                  Tegak
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-cream/90">
+
+              <div className="mt-5">
+                <p className="label-caps text-oxblood">Tegak</p>
+                <p className="mt-1.5 leading-[1.75] text-ink">
                   {selected.upright}
                 </p>
               </div>
-              <div className="mt-4">
-                <p className="text-xs font-semibold tracking-widest text-muted uppercase">
-                  Terbalik
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-cream/70">
+              <div className="mt-5">
+                <p className="label-caps text-ink-2">Terbalik</p>
+                <p className="mt-1.5 leading-[1.75] text-ink-2">
                   {selected.reversed}
                 </p>
               </div>
+              <p className="mt-5 text-sm italic text-ink-2">
+                {selected.keywords.join(" · ")}
+              </p>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
-import type { TarotCard as TarotCardData } from "@/data/cards";
 import type { Spread } from "@/data/spreads";
+import type { TarotCard as TarotCardData } from "@/data/cards";
 import { cn } from "@/lib/cn";
 import { TarotCard } from "@/components/TarotCard";
 
@@ -12,7 +12,6 @@ export type LayoutSlot = {
 
 type SpreadLayoutProps = {
   spread: Spread;
-  /** panjang slots = jumlah posisi; index = nomor posisi */
   slots: LayoutSlot[];
   onSlotClick?: (position: number) => void;
   cardSize?: number;
@@ -40,13 +39,13 @@ function SlotLabel({
 }) {
   return (
     <p
-      className={cn(
-        "mt-2 text-center text-[11px] leading-tight",
-        isNext ? "text-gold-2" : "text-muted",
-        "w-24 mx-auto",
-      )}
       title={pos.hint}
+      className={cn(
+        "mx-auto mt-2 w-24 text-center text-[11px] leading-tight",
+        isNext ? "text-oxblood" : "text-ink-2",
+      )}
     >
+      {isNext && <span className="mr-0.5 text-oxblood">◆ </span>}
       {pos.label}
     </p>
   );
@@ -59,12 +58,13 @@ export function SpreadLayout({
   cardSize = 84,
 }: SpreadLayoutProps) {
   const isCeltic = spread.id === "celtic";
+  const hasAnyNext = slots.some((s) => s.next);
 
   return (
     <>
-      {/* ---------- layout desktop (semua spread) ---------- */}
+      {/* ---------- meja + kartu (desktop, semua spread) ---------- */}
       <div
-        className={cn("relative mx-auto w-full max-w-[880px]", !isCeltic && "block")}
+        className="relative mx-auto w-full max-w-[880px] rounded-lg border border-line bg-paper-3/50 px-4 shadow-[inset_0_0_60px_rgba(33,26,19,0.10)]"
         style={{ height: heightFor(spread) }}
       >
         {spread.positions.map((pos, i) => {
@@ -90,7 +90,8 @@ export function SpreadLayout({
                   ariaLabel={pos.label}
                   className={cn(
                     slot.next &&
-                      "ring-2 ring-gold/80 ring-offset-4 ring-offset-transparent rounded-[10px]",
+                      hasAnyNext &&
+                      "rounded-[6px] ring-2 ring-oxblood/70 ring-offset-3 ring-offset-paper-3/0",
                   )}
                 />
               </div>
@@ -100,7 +101,7 @@ export function SpreadLayout({
         })}
       </div>
 
-      {/* ---------- versi mobile khusus celtic (deret vertikal) ---------- */}
+      {/* ---------- versi mobile khusus celtic ---------- */}
       {isCeltic && (
         <div className="mt-4 grid grid-cols-2 gap-3 md:hidden">
           {spread.positions.map((pos, i) => {
@@ -115,7 +116,7 @@ export function SpreadLayout({
                   onClick={slot.next && onSlotClick ? () => onSlotClick(i) : undefined}
                   ariaLabel={pos.label}
                   className={cn(
-                    slot.next && "ring-2 ring-gold/80 rounded-[10px]",
+                    slot.next && "rounded-[6px] ring-2 ring-oxblood/70",
                   )}
                 />
                 <SlotLabel pos={pos} isNext={slot.next} />

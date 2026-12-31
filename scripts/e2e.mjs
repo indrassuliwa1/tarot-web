@@ -110,7 +110,7 @@ check("riwayat: hapus bekerja", afterCount === beforeCount - 1);
 // ---------- Mobile (viewport HP) ----------
 await page.setViewportSize({ width: 390, height: 844 });
 await page.goto(`${base}/`);
-await page.getByText("Petik kartunya.").waitFor({ timeout: 15000 });
+await page.getByText("Petik.").waitFor({ timeout: 15000 });
 check("mobile: hero tampil di HP", true);
 
 await page.goto(`${base}/reading?spread=quick`);

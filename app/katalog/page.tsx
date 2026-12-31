@@ -15,13 +15,11 @@ export default function KatalogPage() {
       <SiteNav />
       <main className="mx-auto w-full max-w-6xl flex-1 px-5">
         <div className="pt-12 text-center">
-          <p className="text-xs tracking-[0.3em] text-muted uppercase">
-            Kenalan sama deck-nya
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-semibold text-cream sm:text-5xl">
+          <p className="label-caps text-brass">Kenalan sama deck-nya</p>
+          <h1 className="mt-4 font-display text-4xl text-ink sm:text-5xl">
             Katalog 78 Kartu
           </h1>
-          <p className="mx-auto mt-4 max-w-lg text-muted">
+          <p className="mx-auto mt-4 max-w-lg leading-relaxed text-ink-2">
             Ketuk kartu mana pun buat baca maknanya. Filter per suit kalau mau
             fokus ke satu wilayah hidup.
           </p>
