@@ -73,6 +73,40 @@ for (const label of celticLabels) {
 await page.getByText("Ringkasan").waitFor({ timeout: 10000 });
 check("celtic: 10 kartu selesai + ringkasan", true);
 
+// ---------- Katalog ----------
+await page.goto(`${base}/katalog`);
+await page.getByText("78 kartu", { exact: true }).waitFor({ timeout: 20000 });
+check("katalog: 78 kartu tampil", true);
+
+await page.getByLabel("Cari kartu").fill("bulan");
+await page.waitForTimeout(400);
+const countBulan = await page.getByText(/^\d+ kartu$/).innerText();
+check(`katalog: cari "bulan" memfilter (${countBulan})`, parseInt(countBulan) > 0 && parseInt(countBulan) < 78);
+
+await page.getByLabel('Lihat makna kartu Bulan').click();
+await page.getByText("Terbalik", { exact: true }).first().waitFor({ timeout: 5000 });
+check("katalog: modal makna terbuka", true);
+await page.getByRole("button", { name: "Tutup" }).click();
+
+// ---------- Riwayat ----------
+await page.goto(`${base}/history`);
+await page.getByText(/bacaan tersimpan/).waitFor({ timeout: 15000 });
+check("riwayat: list bacaan tampil", true);
+
+await page.getByRole("button", { name: /lihat detail/ }).first().click();
+await page.getByText(/hapus bacaan ini/).waitFor({ timeout: 5000 });
+check("riwayat: detail bacaan terbuka", true);
+
+const beforeCount = await page.evaluate(
+  () => JSON.parse(localStorage.getItem("tarotmistik.history.v1") || "[]").length,
+);
+await page.getByText("hapus bacaan ini").first().click();
+await page.waitForTimeout(400);
+const afterCount = await page.evaluate(
+  () => JSON.parse(localStorage.getItem("tarotmistik.history.v1") || "[]").length,
+);
+check("riwayat: hapus bekerja", afterCount === beforeCount - 1);
+
 check("tanpa page error", errors.length === 0);
 if (errors.length > 0) console.log(errors);
 
