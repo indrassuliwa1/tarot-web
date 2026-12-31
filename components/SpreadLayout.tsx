@@ -64,9 +64,22 @@ export function SpreadLayout({
     <>
       {/* ---------- meja + kartu (desktop, semua spread) ---------- */}
       <div
-        className="relative mx-auto w-full max-w-[880px] rounded-lg border border-line bg-paper-3/50 px-4 shadow-[inset_0_0_60px_rgba(33,26,19,0.10)]"
+        className="stage-frame relative mx-auto w-full max-w-[880px] rounded-[3px] px-4"
         style={{ height: heightFor(spread) }}
       >
+        {[0, 1, 2, 3].map((c) => (
+          <span
+            key={c}
+            aria-hidden="true"
+            className="stage-corner"
+            style={[
+              { left: 4, top: 4 },
+              { right: 4, top: 4 },
+              { left: 4, bottom: 4 },
+              { right: 4, bottom: 4 },
+            ][c] as React.CSSProperties}
+          />
+        ))}
         {spread.positions.map((pos, i) => {
           const slot = slots[i] ?? { revealed: false, next: false };
           return (

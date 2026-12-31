@@ -9,7 +9,8 @@ import { orientations, shuffledDeck } from "@/lib/draw";
 import { newId, saveReading } from "@/lib/history";
 import { cn } from "@/lib/cn";
 import { SpreadLayout, type LayoutSlot } from "@/components/SpreadLayout";
-import { CardBack } from "@/components/CardArt";
+import { CardBack, CardArt } from "@/components/CardArt";
+import { ShuffleStage } from "@/components/ShuffleStage";
 
 type Phase = "intro" | "shuffle" | "fan" | "flip" | "result";
 
@@ -59,7 +60,7 @@ export function ReadingFlow() {
   // shuffle → tampilkan fan
   useEffect(() => {
     if (phase === "shuffle") {
-      timerRef.current = setTimeout(() => setPhase("fan"), 1400);
+      timerRef.current = setTimeout(() => setPhase("fan"), 2100);
       return () => {
         if (timerRef.current) clearTimeout(timerRef.current);
       };
@@ -198,35 +199,7 @@ export function ReadingFlow() {
 
   /* ================= shuffle ================= */
   if (phase === "shuffle") {
-    return (
-      <div className="flex flex-col items-center justify-center gap-10 py-28">
-        <div className="flex -space-x-16">
-          {[0, 1, 2].map((i) => (
-            <div
-              key={i}
-              className="shuffle-wiggle"
-              style={{ animationDelay: `${i * 0.13}s` }}
-            >
-              <div className="tarot-card" style={{ width: 96 }}>
-                <div className="absolute inset-0">
-                  <CardBack />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="font-display text-2xl text-ink">
-          Mengocok 78 kartu<span className="animate-pulse">...</span>
-        </p>
-        <button
-          type="button"
-          onClick={reset}
-          className="text-xs text-ink-2 underline underline-offset-4 hover:text-oxblood"
-        >
-          batalkan
-        </button>
-      </div>
-    );
+    return <ShuffleStage onAbort={reset} onDone={() => setPhase("fan")} />;
   }
 
   /* ================= fan (petik) ================= */
@@ -250,8 +223,21 @@ export function ReadingFlow() {
           <SpreadLayout spread={spread} slots={slots} cardSize={cardSize} />
         </div>
 
-        {/* kipas kartu ds atas meja */}
-        <div className="relative mx-auto mt-12 h-[300px] w-full max-w-2xl rounded-lg border border-line bg-paper-3/50 shadow-[inset_0_0_60px_rgba(33,26,19,0.10)]">
+        {/* kipas kartu di atas meja séance */}
+        <div className="stage-frame relative mx-auto mt-12 h-[300px] w-full max-w-2xl rounded-[3px]">
+          {[0, 1, 2, 3].map((c) => (
+            <span
+              key={c}
+              aria-hidden="true"
+              className="stage-corner"
+              style={[
+                { left: 4, top: 4 },
+                { right: 4, top: 4 },
+                { left: 4, bottom: 4 },
+                { right: 4, bottom: 4 },
+              ][c] as React.CSSProperties}
+            />
+          ))}
           {Array.from({ length: total - picks.length }).map((_, vi) => {
             const count = total - picks.length;
             const t = count === 1 ? 0.5 : vi / (count - 1);
@@ -311,9 +297,7 @@ export function ReadingFlow() {
         </h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-2">
           {allRevealed
-            ? question.trim()
-              ? `Soal: \u201C${question.trim()}\u201D`
-              : "Baca per posisi, terus tarik benang merahnya di bagian akhir."
+            ? "Baca per posisi, terus tarik benang merahnya di bagian akhir."
             : "Ketuk kartu yang bertanda ◆. Kartu terbalik itu wajar — maknanya tetap ada."}
         </p>
       </div>
@@ -329,70 +313,98 @@ export function ReadingFlow() {
 
       {/* ---------- hasil ---------- */}
       {allRevealed && (
-        <div className="mx-auto mt-14 max-w-2xl">
-          <ol>
-            {picks.map((p, i) => {
-              const pos = spread.positions[i];
-              const meaning = p.reversed ? p.card.reversed : p.card.upright;
-              return (
-                <li
-                  key={i}
-                  className={`py-7 ${i > 0 ? "border-t border-line" : ""}`}
-                >
-                  <p className="label-caps text-brass">{pos.label}</p>
-                  <h3 className="mt-1 font-display text-3xl text-ink">
-                    {p.card.name}
-                    <span
-                      className={cn(
-                        "ml-3 align-middle text-xs tracking-widest uppercase",
-                        p.reversed ? "text-ink-2" : "text-oxblood",
-                      )}
-                    >
-                      {p.reversed ? "· terbalik" : undefined}
-                    </span>
-                  </h3>
-                  <p className="mt-1 text-sm italic text-ink-2">{pos.hint}</p>
-                  <p className="mt-3 text-sm text-ink-2">
-                    {p.card.keywords.join(" · ")}
-                  </p>
-                  <p className="mt-4 text-[1.05rem] leading-[1.8] text-ink">
-                    {meaning}
-                  </p>
-                </li>
-              );
-            })}
-          </ol>
+        <div className="mx-auto mt-14 max-w-3xl">
+          <div className="stage-frame rounded-[3px] px-7 py-9 sm:px-10">
+            {[0, 1, 2, 3].map((c) => (
+              <span
+                key={c}
+                aria-hidden="true"
+                className="stage-corner"
+                style={[
+                  { left: 4, top: 4 },
+                  { right: 4, top: 4 },
+                  { left: 4, bottom: 4 },
+                  { right: 4, bottom: 4 },
+                ][c] as React.CSSProperties}
+              />
+            ))}
 
-          <div className="mt-6 rounded-lg border border-oxblood/40 bg-oxblood/[0.06] p-7">
-            <h3 className="font-display text-2xl text-oxblood">Ringkasan</h3>
-            <p className="mt-3 leading-[1.8] text-ink">
-              {ringkasanText(spread, picks, question.trim())}
+            <p className="label-caps text-brass">
+              {spread.name} · {picks.length} kartu
             </p>
+            <h3 className="mt-2 font-display text-4xl leading-tight text-ink">
+              {question.trim() ? (
+                <>
+                  Pertanyaan:{" "}
+                  <span className="italic text-oxblood">
+                    &ldquo;{question.trim()}&rdquo;
+                  </span>
+                </>
+              ) : (
+                <span className="sr-only">Bacaan kamu</span>
+              )}
+            </h3>
+
+            <ol className="mt-8">
+              {picks.map((p, i) => {
+                const pos = spread.positions[i];
+                const meaning = p.reversed ? p.card.reversed : p.card.upright;
+                return (
+                  <li
+                    key={i}
+                    className={`flex gap-6 py-7 ${i > 0 ? "border-t border-line" : ""}`}
+                  >
+                    {/* kartu mini */}
+                    <div className="w-20 shrink-0 sm:w-24">
+                      <div className="overflow-hidden rounded-[4px] border border-ink/80">
+                        <CardArt card={p.card} />
+                      </div>
+                      <p className="mt-1.5 text-center text-[10px] tracking-widest text-ink-2 uppercase">
+                        {p.reversed ? "terbalik" : "tegak"}
+                      </p>
+                    </div>
+                    {/* makna */}
+                    <div className="min-w-0">
+                      <p className="label-caps text-brass">{pos.label}</p>
+                      <h4 className="mt-1 font-display text-2xl text-ink">
+                        {p.card.name}
+                      </h4>
+                      <p className="mt-1 text-sm italic text-ink-2">
+                        {p.card.keywords.join(" · ")}
+                      </p>
+                      <p className="mt-3 leading-[1.8] text-ink">{meaning}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-ink-2">
+                        <span className="font-semibold text-ink-2">
+                          Posisi ini:
+                        </span>{" "}
+                        {pos.hint}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
 
-          <details className="mt-4 rounded-md border border-line p-5 text-sm text-ink-2">
-            <summary className="cursor-pointer text-ink">
-              Kartu terbalik artinya apa sih?
-            </summary>
-            <p className="mt-3 leading-[1.8]">
-              Sebagian kartu keluar terkebalik dari orientasi normal — itu
-              normal sekali (sekitar 1 dari 3 kartu). Artinya energi kartunya
-              lagi terhalang, internal, atau perlu dipelankan. Makna versi
-              terbaliknya udah disediain di tiap kartu di atas.
-            </p>
-          </details>
-          <details className="mt-2 rounded-md border border-line p-5 text-sm text-ink-2">
-            <summary className="cursor-pointer text-ink">
-              Cara membaca beberapa kartu sekaligus
-            </summary>
-            <p className="mt-3 leading-[1.8]">
-              Jangan dibaca satu-satu sampai hafalan — cari satu kata yang
-              muncul di lebih dari satu kartu, lalu hubungkan dengan pertanyaan
-              kamu. Itu biasanya pesan paling kuat dari bacaan ini.
-            </p>
-          </details>
+          {/* ringkasan + tips baca */}
+          <div className="mt-8 grid gap-6 md:grid-cols-[1.3fr_1fr]">
+            <div className="stage-frame rounded-[3px] p-7">
+              <h3 className="font-display text-3xl text-oxblood">Ringkasan</h3>
+              <p className="dropcap mt-4 leading-[1.85] text-ink">
+                {ringkasanText(spread, picks, question.trim())}
+              </p>
+            </div>
+            <div className="self-start rounded-[3px] border border-line bg-paper-2/70 p-6">
+              <p className="label-caps text-brass">Cara membaca</p>
+              <p className="mt-3 text-sm leading-[1.8] text-ink-2">
+                Cari satu kata yang muncul di lebih dari satu kartu, hubungkan
+                dengan pertanyaan. Kartu terbalik = energinya terhalang atau
+                ke dalam.
+              </p>
+            </div>
+          </div>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
             <button type="button" onClick={reset} className="ts-button">
               Bacaan baru
             </button>

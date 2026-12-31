@@ -206,6 +206,130 @@ html.no-jump .plx {
   animation: shuffleWiggle 0.38s ease-in-out infinite;
 }
 
+/* ---------- animasi kocok deck (riffle) ---------- */
+
+@keyframes deckSlide {
+  0%,
+  100% {
+    transform: translateY(var(--ty, 0)) rotate(var(--rot, 0deg));
+  }
+  30% {
+    transform: translateY(calc(var(--ty, 0px) - 34px))
+      rotate(calc(var(--rot, 0deg) - 5deg));
+  }
+  55% {
+    transform: translateY(calc(var(--ty, 0px) + 7px))
+      rotate(calc(var(--rot, 0deg) + 2deg));
+  }
+}
+
+.deck-card {
+  animation: deckSlide 1.15s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
+  animation-delay: calc(var(--i, 0) * 80ms);
+  will-change: transform;
+}
+
+@keyframes deckTilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+.deck-wrap {
+  animation: deckTilt 1.15s ease-in-out infinite;
+}
+
+@keyframes deckGlow {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.12);
+  }
+}
+
+.deck-glow {
+  animation: deckGlow 1.15s ease-in-out infinite;
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.deck-step {
+  animation: stepIn 0.4s ease both;
+}
+
+/* ---------- bingkai meja séance ---------- */
+
+.stage-frame {
+  position: relative;
+  border: 1px solid var(--color-ink);
+  background:
+    radial-gradient(
+      120% 100% at 50% 0%,
+      rgba(255, 255, 255, 0.4),
+      transparent 42%
+    ),
+    var(--color-paper-2);
+  box-shadow:
+    inset 0 0 60px rgba(33, 26, 19, 0.08),
+    0 14px 30px rgba(33, 26, 19, 0.12);
+}
+
+.stage-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(33, 26, 19, 0.35);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.stage-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--color-oxblood);
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.1em;
+  float: left;
+  line-height: 0.82;
+  padding-right: 0.09em;
+  color: var(--color-oxblood);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card,
+  .deck-wrap,
+  .deck-glow,
+  .deck-step {
+    animation: none !important;
+  }
+}
+
 /* utilitas kecil bergaya séance */
 .label-caps {
   font-family: var(--font-body);
