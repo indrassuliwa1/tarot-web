@@ -38,17 +38,17 @@ const NUMBER_NAMES: Record<number, string> = {
   9: "Sembilan",
   10: "Sepuluh",
   11: "Bujang",
-  12: "Bidadari",
+  12: "Ratu",
   13: "Ksatria",
-  14: "Ratu",
+  14: "Raja",
 };
 
 /** kartu istana (11–14) pakai nama sendiri, bukan angka */
 const COURT_NAMES: Record<number, string> = {
   11: "Bujang",
-  12: "Bidadari",
+  12: "Ratu",
   13: "Ksatria",
-  14: "Ratu",
+  14: "Raja",
 };
 
 type MinorSpec = {
@@ -101,7 +101,7 @@ const SPECS: MinorSpec[] = [
         number: 5,
         keywords: ["kompetisi", "friksi", "kegaduhan"],
         upright:
-          "Suasana lagi ramai dan agak rame: beda pendapat, saingan, atau debat kecil. Selama fokusnya ke solusi, ini bisa jadi bahan bakar.",
+          "Suasana lagi ramai dan bersaing: beda pendapat, saingan, atau debat kecil. Selama fokusnya ke solusi, ini bisa jadi bahan bakar.",
         reversed:
           "Gaduh yang gak produktif — mau nghindarin konflik, atau malah nambahin bensin? Tarik diri sebentar bisa jadi strategi, bukan kalah.",
       },
@@ -119,11 +119,11 @@ const SPECS: MinorSpec[] = [
         upright:
           "Kamu lagi di posisi bagus dan harus jaga itu. Nggih, ini butuh usaha — tapi kamu udah buktiin bisa di lapangan.",
         reversed:
-          "Lelah bantu perang terus-menerus? Kadang mundur selangkah itu strategis, bukan nyerah. Cek lagi: layakkah buatan yang lagi dipertahankan?",
+          "Lelah mempertahankan terus-menerus? Kadang mundur selangkah itu strategis, bukan nyerah. Cek dulu: layakkah hal ini terus dipertahankan?",
       },
       {
         number: 8,
-        keywords: ["kecepatan", " momentum", "kabar"],
+        keywords: ["kecepatan", "momentum", "kabar"],
         upright:
           "Segalanya bergerak cepat: berita datang, perjalanan muncul, progres ngebut. Pegang erat, tapi jangan sampai lepas kendali.",
         reversed:
@@ -135,7 +135,7 @@ const SPECS: MinorSpec[] = [
         upright:
           "Kamu di mil terakhir — capek itu normal. Gak usah ganti strategi sekarang, tinggal tahan dikit lagi sampai garis finish.",
         reversed:
-          "Batas kamu udah mentok. Tetap jalan itu pilihan, tapi cek dulu: gak mungkin sebagian beban bisa diturunin dulu, kan?",
+          "Batas kamu udah mentok. Tetap jalan itu pilihan, tapi cek dulu: mungkin sebagian beban bisa diturunin duluan, kan?",
       },
       {
         number: 10,
@@ -212,7 +212,7 @@ const SPECS: MinorSpec[] = [
         upright:
           "Kamu lagi bosan atau gak peduli sama banyak hal — dan itu tanda kamu butuh jeda, bukan tanda kamu rusak. Lihat sekitar: ada yang nawarin bantuan, lho.",
         reversed:
-          "Kamu mulai sadar ada peluang yang tadi lo metoi. Geraknya dikit dulu — rasa penasaran bakal ikut balik sambil jalan.",
+          "Kamu mulai sadar ada peluang yang tadi terlewat. Geraknya dikit dulu — rasa penasaran bakal ikut balik sambil jalan.",
       },
       {
         number: 5,
@@ -401,7 +401,7 @@ const SPECS: MinorSpec[] = [
         upright:
           "Kamu lagi ngejar target pake strategi dan disiplin — itung-itungan dapet, eksekusi juga dapet. Pertahankan ritme ini.",
         reversed:
-          "Tegas kepanjangan jadi kasar. Kamu bisa tetap firm tanpa harus ngecilin orang di sekitar — coba pilih kata yang lebih lembut.",
+          "Tegas kepanjangan jadi kasar. Kamu bisa tetap firm tanpa harus merendahkan orang di sekitar — coba pilih kata yang lebih lembut.",
       },
       {
         number: 14,
@@ -426,9 +426,9 @@ const SPECS: MinorSpec[] = [
       },
       {
         number: 2,
-        keywords: ["jongkok bola", "fleksibilitas", "prioritas"],
+        keywords: ["fleksibilitas", "keseimbangan", "prioritas"],
         upright:
-          "Kamu jongkok bola antara banyak hal — kerja, uang, waktu. Selama tetap juggling pelan-pelan, ini bisa jalan. Tulis jadwalnya biar gak jatuh.",
+          "Kamu menyeimbangkan banyak hal sekaligus — kerja, uang, waktu. Selama tetap diatur pelan-pelan, ini bisa jalan. Tulis jadwalnya biar gak jatuh.",
         reversed:
           "Terlalu banyak bola di udara sekarang. Pilih dua yang paling penting, sisanya boleh ditunda — dunia gak runtuh kok.",
       },
@@ -478,7 +478,7 @@ const SPECS: MinorSpec[] = [
         upright:
           "Kamu lagi grinding — dan ini membentuk keahlian nyata. Gak glamor, tapi inilah yang nantinya bedain kamu dari yang lain.",
         reversed:
-          "Grinding-nya gak sehat: perfeccionis berlebihan atau gak selesai-selesai. Bagusin 80% lalu kirim — sisa 20% bisa dibenerin sambil jalan.",
+          "Grinding-nya gak sehat: perfeksionis berlebihan atau gak selesai-selesai. Bagusin 80% lalu kirim — sisa 20% bisa dibenerin sambil jalan.",
       },
       {
         number: 9,
