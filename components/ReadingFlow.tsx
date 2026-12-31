@@ -8,7 +8,6 @@ import { SPREAD_BY_ID, SPREADS, type Spread } from "@/data/spreads";
 import { orientations, shuffledDeck } from "@/lib/draw";
 import { newId, saveReading } from "@/lib/history";
 import { cn } from "@/lib/cn";
-import { TarotCard } from "@/components/TarotCard";
 import { SpreadLayout, type LayoutSlot } from "@/components/SpreadLayout";
 import { CardBack } from "@/components/CardArt";
 
@@ -59,7 +58,7 @@ export function ReadingFlow() {
     [seed, total],
   );
 
-  // kocok → tampilkan fan
+  // shuffle → tampilkan fan
   useEffect(() => {
     if (phase === "shuffle") {
       timerRef.current = setTimeout(() => setPhase("fan"), 1400);
@@ -68,13 +67,6 @@ export function ReadingFlow() {
       };
     }
   }, [phase]);
-
-  // semua kartu terbuka → simpan & masuk hasil
-  useEffect(() => {
-    if (phase === "flip" && revealed.length === total && total > 0) {
-      setPhase("result");
-    }
-  }, [phase, revealed.length, total]);
 
   // simpan sekali ke riwayat
   useEffect(() => {
@@ -125,7 +117,12 @@ export function ReadingFlow() {
 
   function flipSlot(position: number) {
     if (phase !== "flip" || revealed.includes(position)) return;
-    setRevealed((prev) => [...prev, position]);
+    const next = [...revealed, position];
+    setRevealed(next);
+    if (next.length === total) {
+      // beri jeda biar flip kartu terakhir kelihatan dulu
+      timerRef.current = setTimeout(() => setPhase("result"), 450);
+    }
   }
 
   const slots: LayoutSlot[] = spread.positions.map((_, i) => {
@@ -253,8 +250,8 @@ export function ReadingFlow() {
             Petik {remaining > 0 ? remaining : 0} kartu lagi
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-            Jangan mikir lama — pilih yang rasanya "dipanggil". Nggak ada pilihan
-            yang salah.
+            Jangan mikir lama — pilih yang rasanya &ldquo;dipanggil&rdquo;.
+            Nggak ada pilihan yang salah.
           </p>
         </div>
 
@@ -324,7 +321,7 @@ export function ReadingFlow() {
         <p className="mx-auto mt-2 max-w-md text-sm text-muted">
           {allRevealed
             ? question.trim()
-              ? `Soal: "${question.trim()}"`
+              ? `Soal: \u201C${question.trim()}\u201D`
               : "Baca per posisi, terus tarik benang merahnya di bagian akhir."
             : "Ketuk kartu yang berkedip. Kartu terbalik itu wajar — maknanya tetap ada."}
         </p>

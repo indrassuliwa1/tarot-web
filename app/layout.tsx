@@ -15,9 +15,21 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Tarotmistik — Peramal Tarot Ramah Pemula",
+  metadataBase: new URL("https://tarot-web.vercel.app"),
+  title: {
+    default: "Tarotmistik — Peramal Tarot Ramah Pemula",
+    template: "%s — Tarotmistik",
+  },
   description:
     "Petik kartu, baca artinya. Pembacaan tarot interaktif dalam bahasa manusia — tarot harian, spread 3 kartu, Celtic Cross, dan katalog 78 kartu.",
+  openGraph: {
+    title: "Tarotmistik — Peramal Tarot Ramah Pemula",
+    description:
+      "Pembacaan tarot interaktif bahasa Indonesia: tarot harian, 4 spread, katalog 78 kartu, dan riwayat bacaan.",
+    type: "website",
+    locale: "id_ID",
+    siteName: "Tarotmistik",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

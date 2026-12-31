@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Arcana, Suit, TarotCard } from "@/data/cards";
+import type { Suit, TarotCard } from "@/data/cards";
 import { TAROT_CARDS } from "@/data/cards";
 import { CardArt } from "@/components/CardArt";
 import { cn } from "@/lib/cn";

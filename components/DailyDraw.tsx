@@ -10,7 +10,9 @@ export function DailyDraw() {
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
-    setDraw(dailyDraw());
+    // delay microtask supaya dirender setelah mount (hindari mismatch tanggal SSR)
+    const t = setTimeout(() => setDraw(dailyDraw()), 0);
+    return () => clearTimeout(t);
   }, []);
 
   return (

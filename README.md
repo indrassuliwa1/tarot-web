@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tarotmistik (tarot-web)
 
-## Getting Started
+Peramal Tarot interaktif berbahasa Indonesia — ramah pemula, vibe mistik gelap.
+Dibangun dengan Next.js 16, TypeScript, dan Tailwind CSS v4.
 
-First, run the development server:
+## Fitur
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Tarot Harian** — satu kartu per hari, sama untuk semua orang, beda tiap hari
+- **Pembacaan interaktif** — kocok → petik kartu sendiri → flip → baca makna per posisi
+- **4 spread** — Jawaban Cepat (1), Lalu–Kini–Nanti (3), Bintang Lima (5), Celtic Cross (10)
+- **Katalog 78 kartu** — filter per arcana/suit, pencarian, makna tegak & terbalik
+- **Riwayat** — tersimpan otomatis di localStorage perangkat kamu
+- **Ramah pemula** — Tarot 101 di homepage, interpretasi bahasa manusia, hint saat bacaan
+
+## Menjalankan
+
+```sh
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build & QA
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run build    # produksi
+npm run lint     # eslint
+node scripts/e2e.mjs   # e2e test (butuh `npm run start` jalan dulu)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Struktur
 
-## Learn More
+```
+app/            route Next.js (/ , /reading, /katalog, /history)
+components/     TarotCard, CardArt (SVG prosedural), ReadingFlow, dll.
+data/           deck 78 kartu + definisi 4 spread
+lib/            seeded RNG (draw.ts), localStorage (history.ts)
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Catatan
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Kartu di sini alat renungan dan hiburan — bukan kepastian masa depan.
+Keputusan tetap ada di tangan kamu.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](./LICENSE)

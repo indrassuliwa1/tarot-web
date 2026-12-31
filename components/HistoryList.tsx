@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Reading } from "@/lib/history";
 import { clearReadings, deleteReading, loadReadings } from "@/lib/history";
 import { CARD_BY_ID } from "@/data/cards";
-import { SPREAD_BY_ID, SPREADS } from "@/data/spreads";
+import { SPREAD_BY_ID } from "@/data/spreads";
 import { CardArt } from "@/components/CardArt";
 import { cn } from "@/lib/cn";
 
@@ -26,7 +26,8 @@ export function HistoryList() {
   const [confirmClear, setConfirmClear] = useState(false);
 
   useEffect(() => {
-    setReadings(loadReadings());
+    const t = setTimeout(() => setReadings(loadReadings()), 0);
+    return () => clearTimeout(t);
   }, []);
 
   const sorted = useMemo(() => readings ?? [], [readings]);

@@ -107,6 +107,33 @@ const afterCount = await page.evaluate(
 );
 check("riwayat: hapus bekerja", afterCount === beforeCount - 1);
 
+// ---------- Mobile (viewport HP) ----------
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(`${base}/`);
+await page.getByText("Petik kartunya.").waitFor({ timeout: 15000 });
+check("mobile: hero tampil di HP", true);
+
+await page.goto(`${base}/reading?spread=quick`);
+const btnStartMob = page.getByRole("button", { name: /Kocok/ }).first();
+await btnStartMob.waitFor({ timeout: 15000 });
+await btnStartMob.click();
+await page.getByText(/Petik \d+ kartu lagi/).waitFor({ timeout: 15000 });
+await page.locator('[aria-label^="Petik kartu"]').first().click({ force: true });
+await page.getByText("Buka kartunya satu-satu").waitFor({ timeout: 10000 });
+await page.waitForTimeout(600);
+await page.locator('div[aria-label="Kartu kamu"]:visible').first().click({ force: true });
+await page.getByText("Ringkasan").waitFor({ timeout: 10000 });
+check("mobile: bacaan 1 kartu sampai hasil", true);
+
+// celtic mobile pakai deret vertikal
+await page.goto(`${base}/reading?spread=celtic`);
+const btnCelt = page.getByRole("button", { name: /Kocok/ }).first();
+await btnCelt.waitFor({ timeout: 15000 });
+await btnCelt.click();
+await page.getByText(/Petik \d+ kartu lagi/).waitFor({ timeout: 15000 });
+const mobSlots = await page.locator("div[aria-label='Hasil']").count();
+check("mobile: celtic punya slot (2 layout ada di DOM)", mobSlots === 2);
+
 check("tanpa page error", errors.length === 0);
 if (errors.length > 0) console.log(errors);
 
